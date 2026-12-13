@@ -3,10 +3,7 @@ import { PROJECTS } from "@/data/portfolio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "https://riteshbisen.com");
+    process.env.NEXT_PUBLIC_SITE_URL || "https://riteshbisen.in";
 
   const projectUrls = PROJECTS.map((project) => ({
     url: `${baseUrl}/work/${project.slug}`,
