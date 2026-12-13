@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #F1EFE9;
+  --surface: #E7E4DC;
+  --surface-elevated: #FAF9F6;
+  --text-primary: #171717;
+  --text-secondary: #77736A;
+  --border: #D8D3C9;
+  --accent: #2B4C7E;
+  --accent-soft: rgba(43, 76, 126, 0.11);
+  --accent-text: #1F3B66;
+}
+
+html.dark {
+  --bg: #171717;
+  --surface: #1F1F1F;
+  --surface-elevated: #242424;
+  --text-primary: #F5F3EF;
+  --text-secondary: #AAA69F;
+  --border: #353535;
+  --accent: #5B7FC7;
+  --accent-soft: rgba(91, 127, 199, 0.14);
+  --accent-text: #8AA7E2;
+}
+
+/* Fun Portfolio — bold risograph & tactile paper colour system */
+.fun-theme,
+html.dark .fun-theme {
+  --bg: #F8F4EC;
+  --surface: #EFE7D8;
+  --surface-elevated: #FFFDF8;
+  --text-primary: #141824;
+  --text-secondary: #53596B;
+  --border: #D6CCBA;
+  --accent: #E84A27;
+  --accent-soft: rgba(245, 183, 49, 0.24);
+  --accent-text: #C93818;
+  --fun-cobalt: #1B3B8B;
+  --fun-ochre: #F5B731;
+  --fun-vermilion: #D94B2B;
+  --fun-ink: #141824;
+  --fun-mint: #DCEEE2;
+  --fun-ivory: #F8F4EC;
+}
+
+/* Circular reveal View Transitions for Simple Portfolio theme switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-foreground: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --font-display: var(--font-serif), Georgia, serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-fun-display: var(--font-fun-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-handwriting: var(--font-handwriting), cursive, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle editorial paper grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Marquee keyframes */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 42s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--accent);
+  color: #f5f3ef;
 }
